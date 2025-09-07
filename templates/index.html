@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Daily Task Planer</title>
+  </head>
+  <body>
+    <h1>Daily Task Planer</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Data</th>
+          <th>Done</th>
+          <th>Actions</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for row in data %}
+        <tr>
+          <td> {{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td>
+            <form action="/update" method="post">
+              <input type="hidden" name="task_id" value="{{ row[0] }}">
+              <input type="text" name="name" value="{{ row[1] }}">
+              <input type="date" name="date" value="{{ row[2] }}">
+
+              <label for="option1">Done</label>
+              <input type="radio" id="option1" name="status" value="1" checked>
+              <label for="option1">Not Done</label>
+              <input type="radio" id="option2" name="status" value="0">
+
+              <input type="submit" value="Update">
+            </form>
+          <td>
+          <td>
+            <form action="/delete" method="post">
+              <input type="hidden" name="task_id" value="{{ row[0] }}">
+              <input type="submit" value="Delete">
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+
+    <h2>Create a new task</h2>
+    <form action="/create" method="post">
+      <input type="text" name="name" placeholder="name">
+      <input type="date" name="date" placeholder="date">
+      <label for="option1">Done</label>
+      <input type="radio" id="option3" name="status" value="1">
+      <label for="option1">Not Done</label>
+      <input type="radio" id="option4" name="status" value="0" checked>
+      <input type="submit" value="Create">
+    </form>
+
+  </body>
+</html>
